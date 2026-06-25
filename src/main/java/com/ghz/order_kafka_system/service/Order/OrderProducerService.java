@@ -13,6 +13,6 @@ public class OrderProducerService {
 
     public void sendOrder(Order order) {
         System.out.println("Sending order: " + order);
-        producerTemplate.sendDefault(order);
+        producerTemplate.send("order.created",order);
     }
 }
