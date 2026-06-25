@@ -1,4 +1,4 @@
-package com.ghz.order_kafka_system.service;
+package com.ghz.order_kafka_system.service.Order;
 
 import com.ghz.order_kafka_system.dtos.OrderRequestDTO;
 import com.ghz.order_kafka_system.entity.Order;
@@ -20,7 +20,6 @@ public class OrderService {
         order.setTotalAmount(orderDto.totalAmount());
         order.setStatus(orderDto.status());
         order.setPaymentMethod(orderDto.paymentMethod());
-        System.out.println("CHEGOU NO CREATE ORDER" + order.toString());
         return orderRepository.save(order);
     }
 
