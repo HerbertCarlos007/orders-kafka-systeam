@@ -23,7 +23,6 @@ public class OrderController {
 
     @PostMapping
     public ResponseEntity<Order> createOrder(@RequestBody OrderRequestDTO orderDto) {
-        System.out.println("Creating order: " + orderDto);
         Order order = orderService.createOrder(orderDto);
         orderProducerService.sendOrder(order);
 

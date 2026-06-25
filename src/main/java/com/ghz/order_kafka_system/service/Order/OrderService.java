@@ -27,8 +27,6 @@ public class OrderService {
 
     @KafkaListener(topics = "payments.events", groupId = "orders-service-group", containerFactory = "paymentKafkaListenerContainerFactory")
     public void orderStatus(PaymentResultDTO payment) {
-        System.out.println("Pagamento recebido : " + payment);
-
         Order order = orderRepository.findById(payment.orderId())
                 .orElseThrow(() -> new RuntimeException("Order Not Found"));
 
