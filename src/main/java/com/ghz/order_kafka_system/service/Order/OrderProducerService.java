@@ -12,7 +12,6 @@ public class OrderProducerService {
     private final KafkaTemplate<String, Object> producerTemplate;
 
     public void sendOrder(Order order) {
-        System.out.println("Sending order: " + order);
         producerTemplate.send("order.created",order);
     }
 }

@@ -16,9 +16,7 @@ import java.util.Map;
 public class KafkaProducerConfig {
 
     String bootstrapServers = "localhost:29092";
-    String defaultTopic = "orders.events";
 
-    @Bean
     public ProducerFactory<String, Object> producerFactory() {
         Map<String, Object> configProps = new HashMap<>();
         configProps.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);

@@ -1,6 +1,6 @@
 package com.ghz.order_kafka_system.config;
 
-import com.ghz.order_kafka_system.dtos.OrderResponseDTO;
+import com.ghz.order_kafka_system.dtos.PaymentResultDTO;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.context.annotation.Bean;
@@ -14,14 +14,16 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Configuration
-public class KafkaConsumerConfig {
+public class PaymentKafkaConsumerConfig {
 
     private String bootstrapServers = "localhost:29092";
     private String groupId = "orders-service-group";
 
     @Bean
-    public ConsumerFactory<String, OrderResponseDTO> consumerFactory() {
+    public ConsumerFactory<String, PaymentResultDTO> paymentConsumerFactory() {
+
         Map<String, Object> props = new HashMap<>();
+
         props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
         props.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
         props.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
@@ -31,15 +33,18 @@ public class KafkaConsumerConfig {
         return new DefaultKafkaConsumerFactory<>(
                 props,
                 new StringDeserializer(),
-                new JacksonJsonDeserializer<>(OrderResponseDTO.class, false)
+                new JacksonJsonDeserializer<>(PaymentResultDTO.class, false)
         );
     }
 
-    @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, OrderResponseDTO> kafkaListenerContainerFactory() {
-        ConcurrentKafkaListenerContainerFactory<String, OrderResponseDTO> factory =
+    @Bean(name = "paymentKafkaListenerContainerFactory")
+    public ConcurrentKafkaListenerContainerFactory<String, PaymentResultDTO> kafkaListenerContainerFactory() {
+
+        ConcurrentKafkaListenerContainerFactory<String, PaymentResultDTO> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
-        factory.setConsumerFactory(consumerFactory());
+
+        factory.setConsumerFactory(paymentConsumerFactory());
+
         return factory;
     }
 }
